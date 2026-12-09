@@ -151,7 +151,9 @@ export class BatchExportModal extends Modal {
 			text: t.batchStartButton,
 			cls: 'mod-cta parsi-docx-btn-primary',
 		});
-		this.startBtnEl.addEventListener('click', () => this.runBatchExport());
+		this.startBtnEl.addEventListener('click', () => {
+			void this.runBatchExport();
+		});
 
 		const closeBtn = actionRow.createEl('button', { text: t.batchCloseButton });
 		closeBtn.addEventListener('click', () => this.close());
@@ -229,7 +231,7 @@ export class BatchExportModal extends Modal {
 		this.summaryContainerEl?.addClass('parsi-docx-hidden');
 		this.progressContainerEl?.removeClass('parsi-docx-hidden');
 		this.progressTextEl?.setText(t.batchProgressPreparing);
-		if (this.progressFillEl) this.progressFillEl.style.width = '0%';
+		this.progressFillEl?.setCssStyles({ width: '0%' });
 
 		const options: BatchExportOptions = {
 			includeSubfolders: this.includeSubfolders,
@@ -243,7 +245,7 @@ export class BatchExportModal extends Modal {
 
 		const onProgress = (p: BatchProgress) => {
 			if (this.progressFillEl) {
-				this.progressFillEl.style.width = `${p.percent}%`;
+				this.progressFillEl.setCssStyles({ width: `${p.percent}%` });
 			}
 			this.progressTextEl?.setText(
 				fmt(t.batchProgressStatus, {

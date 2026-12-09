@@ -32,9 +32,19 @@
 	margin-bottom: 14px;
 }
 
-.parsi-docx-hero h2 {
+.parsi-docx-settings .parsi-docx-hero-heading {
+	border-top: none;
+	padding: 0;
 	margin: 0;
+}
+
+.parsi-docx-settings .parsi-docx-hero-heading .setting-item-name {
 	font-size: 1.2em;
+	font-weight: 700;
+}
+
+.parsi-docx-settings .parsi-docx-hero-heading .setting-item-description {
+	margin-top: 4px;
 }
 
 .parsi-docx-hero-actions {
@@ -53,29 +63,29 @@
 	gap: 2px;
 }
 
-.parsi-docx-lang-btn {
-	border: none !important;
-	box-shadow: none !important;
-	background: transparent !important;
+.parsi-docx-settings .parsi-docx-lang-switch button.parsi-docx-lang-btn {
+	border: none;
+	box-shadow: none;
+	background: transparent;
 	color: var(--text-muted);
 	font-size: 0.8em;
 	font-weight: 600;
-	padding: 4px 10px !important;
-	height: auto !important;
-	border-radius: 6px !important;
+	padding: 4px 10px;
+	height: auto;
+	border-radius: 6px;
 	cursor: pointer;
 }
 
-.parsi-docx-lang-btn.is-active {
-	background: var(--interactive-accent) !important;
-	color: var(--text-on-accent) !important;
+.parsi-docx-settings .parsi-docx-lang-switch button.parsi-docx-lang-btn.is-active {
+	background: var(--interactive-accent);
+	color: var(--text-on-accent);
 }
 
-.parsi-docx-reset-btn {
-	font-size: 0.8em !important;
-	padding: 5px 10px !important;
-	height: auto !important;
-	border-radius: 8px !important;
+.parsi-docx-settings .parsi-docx-hero-actions button.parsi-docx-reset-btn {
+	font-size: 0.8em;
+	padding: 5px 10px;
+	height: auto;
+	border-radius: 8px;
 	cursor: pointer;
 }
 
@@ -91,29 +101,29 @@
 	margin-bottom: 16px;
 }
 
-.parsi-docx-tab-btn {
+.parsi-docx-settings .parsi-docx-tabs button.parsi-docx-tab-btn {
 	flex: 1 1 130px;
-	border: none !important;
-	box-shadow: none !important;
-	background: transparent !important;
+	border: none;
+	box-shadow: none;
+	background: transparent;
 	color: var(--text-muted);
 	font-size: 0.86em;
 	font-weight: 600;
-	padding: 8px 12px !important;
-	height: auto !important;
-	border-radius: 7px !important;
+	padding: 8px 12px;
+	height: auto;
+	border-radius: 7px;
 	cursor: pointer;
 	transition: background 120ms ease, color 120ms ease;
 }
 
-.parsi-docx-tab-btn:hover {
-	background: var(--background-modifier-hover) !important;
+.parsi-docx-settings .parsi-docx-tabs button.parsi-docx-tab-btn:hover {
+	background: var(--background-modifier-hover);
 	color: var(--text-normal);
 }
 
-.parsi-docx-tab-btn.is-active {
-	background: var(--interactive-accent) !important;
-	color: var(--text-on-accent) !important;
+.parsi-docx-settings .parsi-docx-tabs button.parsi-docx-tab-btn.is-active {
+	background: var(--interactive-accent);
+	color: var(--text-on-accent);
 }
 
 /* Live Visual Word Preview Card */
@@ -229,14 +239,18 @@
 	margin-bottom: 16px;
 }
 
-.parsi-docx-section h3 {
-	margin: 0 0 4px 0;
+.parsi-docx-settings .parsi-docx-section-heading {
+	border-top: none;
+	padding: 0 0 10px 0;
+	margin: 0;
+}
+
+.parsi-docx-settings .parsi-docx-section-heading .setting-item-name {
 	font-size: 1.05em;
 	color: var(--text-normal);
 }
 
-.parsi-docx-section-desc {
-	margin: 0 0 12px 0;
+.parsi-docx-settings .parsi-docx-section-heading .setting-item-description {
 	color: var(--text-muted);
 	font-size: var(--font-ui-small);
 }
@@ -251,28 +265,28 @@
 	border-bottom: 1px solid var(--background-modifier-border);
 }
 
-.parsi-docx-chip {
-	font-size: 0.78em !important;
-	padding: 3px 10px !important;
-	height: auto !important;
-	border-radius: 999px !important;
-	background: var(--background-primary) !important;
-	border: 1px solid var(--background-modifier-border) !important;
-	color: var(--text-muted) !important;
-	box-shadow: none !important;
+.parsi-docx-settings .parsi-docx-font-chips button.parsi-docx-chip {
+	font-size: 0.78em;
+	padding: 3px 10px;
+	height: auto;
+	border-radius: 999px;
+	background: var(--background-primary);
+	border: 1px solid var(--background-modifier-border);
+	color: var(--text-muted);
+	box-shadow: none;
 	cursor: pointer;
 	transition: all 120ms ease;
 }
 
-.parsi-docx-chip:hover {
-	border-color: var(--interactive-accent) !important;
-	color: var(--text-normal) !important;
+.parsi-docx-settings .parsi-docx-font-chips button.parsi-docx-chip:hover {
+	border-color: var(--interactive-accent);
+	color: var(--text-normal);
 }
 
-.parsi-docx-chip.is-active {
-	background: var(--interactive-accent) !important;
-	border-color: var(--interactive-accent) !important;
-	color: var(--text-on-accent) !important;
+.parsi-docx-settings .parsi-docx-font-chips button.parsi-docx-chip.is-active {
+	background: var(--interactive-accent);
+	border-color: var(--interactive-accent);
+	color: var(--text-on-accent);
 }
 
 /* Live Slider Numeric Badge */
@@ -504,6 +518,48 @@
 	padding-inline-start: 18px;
 }
 
-.parsi-docx-hidden {
-	display: none !important;
+.setting-item.parsi-docx-declarative-host {
+	display: block;
+	border-top: none;
+	padding: 0;
+}
+
+.parsi-docx-preview-header.is-hdr-center {
+	justify-content: center;
+}
+
+.parsi-docx-preview-header.is-hdr-between {
+	justify-content: space-between;
+}
+
+.parsi-docx-preview-header.is-hdr-default-border {
+	border-bottom-color: #cbd5e1;
+}
+
+.parsi-docx-preview-body.is-text-justify {
+	text-align: justify;
+}
+
+.parsi-docx-preview-body.is-text-right {
+	text-align: right;
+}
+
+.parsi-docx-preview-body.is-text-left {
+	text-align: left;
+}
+
+.parsi-docx-preview-fn-sep.is-fn-sep-start {
+	margin-inline-start: 0;
+	margin-inline-end: auto;
+}
+
+.parsi-docx-preview-fn-sep.is-fn-sep-end {
+	margin-inline-start: auto;
+	margin-inline-end: 0;
+}
+
+.parsi-docx-settings .parsi-docx-hidden,
+.parsi-docx-modal .parsi-docx-hidden,
+.parsi-docx-preview-header.parsi-docx-hidden {
+	display: none;
 }

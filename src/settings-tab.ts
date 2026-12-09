@@ -1,4 +1,4 @@
-import { App, Notice, PluginSettingTab, Setting, TextComponent } from 'obsidian';
+import { App, Notice, PluginSettingTab, Setting, SettingDefinitionItem, TextComponent } from 'obsidian';
 import type ParsiDocxPlugin from './main';
 import { fmt, getDict, I18nDict } from './i18n';
 import {
@@ -34,6 +34,7 @@ const LATIN_FONT_CHIPS = ['Times New Roman', 'Calibri', 'Georgia', 'Segoe UI'];
 export class ParsiDocxSettingTab extends PluginSettingTab {
 	plugin: ParsiDocxPlugin;
 	private activeTab: SettingsTabId = 'quick';
+	private activeHostEl: HTMLElement | null = null;
 	private previewRefs: {
 		pageEl?: HTMLElement;
 		headerEl?: HTMLElement;
@@ -49,8 +50,52 @@ export class ParsiDocxSettingTab extends PluginSettingTab {
 		this.plugin = plugin;
 	}
 
+	getSettingDefinitions(): SettingDefinitionItem[] {
+		const t = getDict(this.plugin.settings.uiLanguage);
+		return [
+			{
+				id: 'parsi-docx-settings-panel',
+				name: t.pluginTitle,
+				desc: t.pluginSubtitle,
+				aliases: [
+					t.tabQuick,
+					t.tabTypography,
+					t.tabFootnotesPage,
+					t.tabMarkdownBatch,
+					t.persianFontName,
+					t.latinFontName,
+					t.codeFontName,
+					t.directionName,
+					t.pageSizeName,
+					t.headerStyleName,
+					'DOCX',
+					'Word',
+					'RTL',
+					'Persian',
+					'Footnote',
+					'پاورقی',
+					'فونت',
+					'خروجی ورد',
+				],
+				render: (setting) => {
+					setting.settingEl.empty();
+					setting.settingEl.addClass('parsi-docx-declarative-host');
+					this.renderInto(setting.settingEl);
+				},
+			},
+		];
+	}
+
 	display(): void {
-		const { containerEl } = this;
+		this.renderInto(this.containerEl);
+	}
+
+	private rerender(): void {
+		this.renderInto(this.activeHostEl ?? this.containerEl);
+	}
+
+	private renderInto(containerEl: HTMLElement): void {
+		this.activeHostEl = containerEl;
 		const s = this.plugin.settings;
 		const isFa = s.uiLanguage === 'fa';
 		const t = getDict(s.uiLanguage);
@@ -66,8 +111,11 @@ export class ParsiDocxSettingTab extends PluginSettingTab {
 		// =====================================================================
 		const header = containerEl.createDiv({ cls: 'parsi-docx-hero' });
 		const titleWrap = header.createDiv({ cls: 'parsi-docx-hero-text' });
-		titleWrap.createEl('h2', { text: t.pluginTitle });
-		titleWrap.createEl('p', { text: t.pluginSubtitle, cls: 'parsi-docx-muted' });
+		new Setting(titleWrap)
+			.setName(t.pluginTitle)
+			.setDesc(t.pluginSubtitle)
+			.setHeading()
+			.setClass('parsi-docx-hero-heading');
 
 		const actionsWrap = header.createDiv({ cls: 'parsi-docx-hero-actions' });
 
@@ -81,17 +129,21 @@ export class ParsiDocxSettingTab extends PluginSettingTab {
 			text: 'EN',
 			cls: `parsi-docx-lang-btn ${!isFa ? 'is-active' : ''}`,
 		});
-		btnFa.addEventListener('click', async () => {
+		btnFa.addEventListener('click', () => {
 			if (s.uiLanguage === 'fa') return;
-			s.uiLanguage = 'fa';
-			await this.plugin.saveSettings();
-			this.display();
+			void (async () => {
+				s.uiLanguage = 'fa';
+				await this.plugin.saveSettings();
+				this.rerender();
+			})();
 		});
-		btnEn.addEventListener('click', async () => {
+		btnEn.addEventListener('click', () => {
 			if (s.uiLanguage === 'en') return;
-			s.uiLanguage = 'en';
-			await this.plugin.saveSettings();
-			this.display();
+			void (async () => {
+				s.uiLanguage = 'en';
+				await this.plugin.saveSettings();
+				this.rerender();
+			})();
 		});
 
 		// Reset to Defaults button
@@ -99,12 +151,14 @@ export class ParsiDocxSettingTab extends PluginSettingTab {
 			text: t.resetButton,
 			cls: 'parsi-docx-reset-btn',
 		});
-		resetBtn.addEventListener('click', async () => {
-			const currentLang: UiLanguage = s.uiLanguage;
-			Object.assign(this.plugin.settings, DEFAULT_SETTINGS, { uiLanguage: currentLang });
-			await this.plugin.saveSettings();
-			new Notice(t.resetNotice);
-			this.display();
+		resetBtn.addEventListener('click', () => {
+			void (async () => {
+				const currentLang: UiLanguage = s.uiLanguage;
+				Object.assign(this.plugin.settings, DEFAULT_SETTINGS, { uiLanguage: currentLang });
+				await this.plugin.saveSettings();
+				new Notice(t.resetNotice);
+				this.rerender();
+			})();
 		});
 
 		// =====================================================================
@@ -126,7 +180,7 @@ export class ParsiDocxSettingTab extends PluginSettingTab {
 			btn.addEventListener('click', () => {
 				if (this.activeTab === tab.id) return;
 				this.activeTab = tab.id;
-				this.display();
+				this.rerender();
 			});
 		}
 
@@ -154,8 +208,8 @@ export class ParsiDocxSettingTab extends PluginSettingTab {
 		const wrapper = parent.createDiv({ cls: 'parsi-docx-preview-wrapper' });
 
 		const topBar = wrapper.createDiv({ cls: 'parsi-docx-preview-topbar' });
-		topBar.createEl('span', { text: t.previewLabel, cls: 'parsi-docx-preview-label' });
-		const metaEl = topBar.createEl('span', { cls: 'parsi-docx-preview-meta' });
+		topBar.createSpan({ text: t.previewLabel, cls: 'parsi-docx-preview-label' });
+		const metaEl = topBar.createSpan({ cls: 'parsi-docx-preview-meta' });
 
 		const pageEl = wrapper.createDiv({ cls: 'parsi-docx-preview-page' });
 		const headerEl = pageEl.createDiv({ cls: 'parsi-docx-preview-header' });
@@ -178,14 +232,16 @@ export class ParsiDocxSettingTab extends PluginSettingTab {
 		const isDocRtl = s.direction !== 'ltr';
 		const fontStack = `"${s.persianFont}", "${s.latinFont}", Tahoma, sans-serif`;
 
-		pageEl.style.direction = isDocRtl ? 'rtl' : 'ltr';
-		pageEl.style.textAlign = isDocRtl ? 'right' : 'left';
-		pageEl.style.fontFamily = fontStack;
+		const accentColor = s.headingColor || '#1E3A5F';
+		pageEl.toggleClass('parsi-docx-rtl', isDocRtl);
+		pageEl.toggleClass('parsi-docx-ltr', !isDocRtl);
+		pageEl.setCssStyles({ fontFamily: fontStack });
 
 		// Live Running Header Preview
 		headerEl.empty();
 		const hdrStyle = s.headerStyle || 'off';
 		headerEl.className = 'parsi-docx-preview-header';
+		headerEl.setCssStyles({ borderBottomColor: '' });
 		if (hdrStyle === 'off' && !s.headerText.trim()) {
 			headerEl.addClass('parsi-docx-hidden');
 		} else {
@@ -197,10 +253,10 @@ export class ParsiDocxSettingTab extends PluginSettingTab {
 				: (s.pageNumberFormat === 'pageOfTotal' ? '2 / 12' : '2');
 
 			if (hdrStyle === 'off') {
-				headerEl.style.justifyContent = 'center';
+				headerEl.addClass('is-hdr-center');
 				headerEl.createSpan({ text: s.headerText.trim() });
 			} else if (hdrStyle === 'minimal-center') {
-				headerEl.style.justifyContent = 'center';
+				headerEl.addClass('is-hdr-center');
 				const parts: string[] = [];
 				if (s.headerShowH1) parts.push(h1Sample);
 				if (s.headerShowH2) parts.push(h2Sample);
@@ -208,29 +264,31 @@ export class ParsiDocxSettingTab extends PluginSettingTab {
 				if (s.headerShowPageNumber) txt += `  |  ${pgNum}`;
 				headerEl.createSpan({ text: txt });
 			} else {
-				headerEl.style.justifyContent = 'space-between';
+				headerEl.addClass('is-hdr-between');
 				if (hdrStyle === 'modern-accent') {
-					headerEl.style.borderBottomColor = s.headingColor || '#1E3A5F';
+					headerEl.setCssStyles({ borderBottomColor: accentColor });
 				} else {
-					headerEl.style.borderBottomColor = '#cbd5e1';
+					headerEl.addClass('is-hdr-default-border');
 				}
 				const titleSpan = headerEl.createSpan({ cls: 'parsi-docx-preview-hdr-title' });
 				const parts: string[] = [];
 				if (s.headerShowH1) parts.push(h1Sample);
 				if (s.headerShowH2) parts.push(h2Sample);
 				titleSpan.textContent = parts.join(isDocRtl ? '  ‹  ' : '  ›  ') || h1Sample;
-				titleSpan.style.color = s.headingColor || '#1E3A5F';
+				titleSpan.setCssStyles({ color: accentColor });
 				if (s.headerShowPageNumber) {
 					const pgSpan = headerEl.createSpan({ text: pgNum, cls: 'parsi-docx-preview-hdr-page' });
-					if (hdrStyle === 'modern-accent') pgSpan.style.color = s.headingColor || '#1E3A5F';
+					if (hdrStyle === 'modern-accent') pgSpan.setCssStyles({ color: accentColor });
 				}
 			}
 		}
 
 		// Heading
 		headingEl.textContent = t.previewHeading;
-		headingEl.style.color = s.headingColor || '#1E3A5F';
-		headingEl.style.fontSize = `${Math.min(22, Math.max(13, s.bodyFontSize + 3))}px`;
+		headingEl.setCssStyles({
+			color: accentColor,
+			fontSize: `${Math.min(22, Math.max(13, s.bodyFontSize + 3))}px`,
+		});
 
 		// Body
 		bodyEl.empty();
@@ -240,27 +298,27 @@ export class ParsiDocxSettingTab extends PluginSettingTab {
 			text: isDocRtl && s.digitStyle === 'persian' ? '۱' : '1',
 			cls: 'parsi-docx-preview-sup',
 		});
-		sup.style.color = s.headingColor || '#1E3A5F';
+		sup.setCssStyles({ color: accentColor });
 
-		bodyEl.style.fontSize = `${Math.min(18, Math.max(10, s.bodyFontSize))}px`;
-		bodyEl.style.lineHeight = String(s.lineSpacing || 1.45);
-		bodyEl.style.textAlign = s.justifyText ? 'justify' : isDocRtl ? 'right' : 'left';
-		bodyEl.style.textIndent = s.firstLineIndentMm > 0 ? `${Math.round(s.firstLineIndentMm * 2.4)}px` : '0px';
-		bodyEl.style.marginBottom = `${Math.max(6, Math.round((s.paragraphSpacingAfterPt ?? 6) * 1.1))}px`;
+		bodyEl.toggleClass('is-text-justify', Boolean(s.justifyText));
+		bodyEl.toggleClass('is-text-right', !s.justifyText && isDocRtl);
+		bodyEl.toggleClass('is-text-left', !s.justifyText && !isDocRtl);
+		bodyEl.setCssStyles({
+			fontSize: `${Math.min(18, Math.max(10, s.bodyFontSize))}px`,
+			lineHeight: String(s.lineSpacing || 1.45),
+			textIndent: s.firstLineIndentMm > 0 ? `${Math.round(s.firstLineIndentMm * 2.4)}px` : '0px',
+			marginBottom: `${Math.max(6, Math.round((s.paragraphSpacingAfterPt ?? 6) * 1.1))}px`,
+		});
 
 		// Footnote separator & text
-		const sepRight = isDocRtl && s.footnoteSeparatorRtl;
-		fnSepEl.style.marginInlineStart = '0';
-		fnSepEl.style.marginInlineEnd = 'auto';
-		if (isDocRtl && !sepRight) {
-			fnSepEl.style.marginInlineStart = 'auto';
-			fnSepEl.style.marginInlineEnd = '0';
-		}
+		const sepAtEnd = isDocRtl && !s.footnoteSeparatorRtl;
+		fnSepEl.toggleClass('is-fn-sep-end', sepAtEnd);
+		fnSepEl.toggleClass('is-fn-sep-start', !sepAtEnd);
 
 		fnTextEl.textContent = `${isDocRtl && s.digitStyle === 'persian' ? '۱' : '1'}. ${
 			isDocRtl ? t.previewFootnoteFa : t.previewFootnoteEn
 		}`;
-		fnTextEl.style.fontSize = `${Math.min(14, Math.max(9, s.footnoteFontSize))}px`;
+		fnTextEl.setCssStyles({ fontSize: `${Math.min(14, Math.max(9, s.footnoteFontSize))}px` });
 
 		// Live Metadata Strip
 		metaEl.textContent = `${s.pageSize} • ${s.persianFont} • ${s.bodyFontSize}pt • ${s.lineSpacing}× • ${s.marginMm}mm`;
@@ -286,33 +344,35 @@ export class ParsiDocxSettingTab extends PluginSettingTab {
 			});
 
 			const topRow = card.createDiv({ cls: 'parsi-docx-preset-top' });
-			topRow.createEl('div', {
+			topRow.createDiv({
 				text: isFa ? preset.nameFa : preset.nameEn,
 				cls: 'parsi-docx-preset-title',
 			});
-			topRow.createEl('span', {
+			topRow.createSpan({
 				text: isActive ? t.presetActiveBadge : t.presetApplyHint,
 				cls: `parsi-docx-badge ${isActive ? 'is-active' : ''}`,
 			});
 
-			card.createEl('div', {
+			card.createDiv({
 				text: isFa ? preset.subtitleFa : preset.subtitleEn,
 				cls: 'parsi-docx-preset-sub',
 			});
-			card.createEl('div', {
+			card.createDiv({
 				text: preset.sample,
 				cls: 'parsi-docx-preset-sample',
 			});
-			card.createEl('div', {
+			card.createDiv({
 				text: isFa ? preset.metaFa : preset.metaEn,
 				cls: 'parsi-docx-preset-meta',
 			});
 
-			card.addEventListener('click', async () => {
-				Object.assign(this.plugin.settings, preset.settings, { activePreset: pid });
-				await this.plugin.saveSettings();
-				new Notice(fmt(t.presetAppliedNotice, { name: isFa ? preset.nameFa : preset.nameEn }));
-				this.display();
+			card.addEventListener('click', () => {
+				void (async () => {
+					Object.assign(this.plugin.settings, preset.settings, { activePreset: pid });
+					await this.plugin.saveSettings();
+					new Notice(fmt(t.presetAppliedNotice, { name: isFa ? preset.nameFa : preset.nameEn }));
+					this.rerender();
+				})();
 			});
 		}
 	}
@@ -376,11 +436,13 @@ export class ParsiDocxSettingTab extends PluginSettingTab {
 				cls: 'parsi-docx-chip',
 			});
 			persianChipEls.push({ name: fontName, el: chip });
-			chip.addEventListener('click', async () => {
-				s.persianFont = fontName;
-				if (persianInput) persianInput.setValue(fontName);
-				updatePersianChipStates();
-				await markCustomAndSave();
+			chip.addEventListener('click', () => {
+				void (async () => {
+					s.persianFont = fontName;
+					if (persianInput) persianInput.setValue(fontName);
+					updatePersianChipStates();
+					await markCustomAndSave();
+				})();
 			});
 		}
 		updatePersianChipStates();
@@ -413,11 +475,13 @@ export class ParsiDocxSettingTab extends PluginSettingTab {
 				cls: 'parsi-docx-chip',
 			});
 			latinChipEls.push({ name: fontName, el: chip });
-			chip.addEventListener('click', async () => {
-				s.latinFont = fontName;
-				if (latinInput) latinInput.setValue(fontName);
-				updateLatinChipStates();
-				await markCustomAndSave();
+			chip.addEventListener('click', () => {
+				void (async () => {
+					s.latinFont = fontName;
+					if (latinInput) latinInput.setValue(fontName);
+					updateLatinChipStates();
+					await markCustomAndSave();
+				})();
 			});
 		}
 		updateLatinChipStates();
@@ -561,7 +625,7 @@ export class ParsiDocxSettingTab extends PluginSettingTab {
 					.onChange(async (val) => {
 						s.tocMode = val as TocMode;
 						await markCustomAndSave();
-						this.display();
+						this.rerender();
 					}),
 			);
 
@@ -679,7 +743,7 @@ export class ParsiDocxSettingTab extends PluginSettingTab {
 				tg.setValue(s.includePageNumbers).onChange(async (val) => {
 					s.includePageNumbers = val;
 					await markCustomAndSave();
-					this.display();
+					this.rerender();
 				}),
 			);
 
@@ -713,7 +777,7 @@ export class ParsiDocxSettingTab extends PluginSettingTab {
 					.onChange(async (val) => {
 						s.headerStyle = val as HeaderStyle;
 						await markCustomAndSave();
-						this.display();
+						this.rerender();
 					}),
 			);
 
@@ -906,7 +970,7 @@ export class ParsiDocxSettingTab extends PluginSettingTab {
 					.onChange(async (val) => {
 						s.outputMode = val as OutputMode;
 						await this.plugin.saveSettings();
-						this.display();
+						this.rerender();
 					}),
 			);
 
@@ -976,8 +1040,11 @@ export class ParsiDocxSettingTab extends PluginSettingTab {
 
 	private createSection(parent: HTMLElement, title: string, desc: string): HTMLElement {
 		const sec = parent.createDiv({ cls: 'parsi-docx-section' });
-		sec.createEl('h3', { text: title });
-		sec.createEl('p', { text: desc, cls: 'parsi-docx-section-desc' });
+		new Setting(sec)
+			.setName(title)
+			.setDesc(desc)
+			.setHeading()
+			.setClass('parsi-docx-section-heading');
 		return sec;
 	}
 
@@ -995,7 +1062,7 @@ export class ParsiDocxSettingTab extends PluginSettingTab {
 		},
 	): void {
 		const setting = new Setting(parent).setName(opts.name).setDesc(opts.desc);
-		const valBadge = setting.controlEl.createEl('span', {
+		const valBadge = setting.controlEl.createSpan({
 			text: `${opts.value} ${opts.unit}`,
 			cls: 'parsi-docx-slider-val',
 		});
@@ -1003,7 +1070,6 @@ export class ParsiDocxSettingTab extends PluginSettingTab {
 			sl
 				.setLimits(opts.min, opts.max, opts.step)
 				.setValue(opts.value)
-				.setDynamicTooltip()
 				.onChange(async (val) => {
 					valBadge.textContent = `${val} ${opts.unit}`;
 					await opts.onChange(val);

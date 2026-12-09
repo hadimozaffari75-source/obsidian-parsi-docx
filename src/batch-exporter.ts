@@ -344,7 +344,7 @@ async function exportFolderMergedBook(
 			failed.push({ sourcePath: file.path, error: msg });
 			results.push({ sourcePath: file.path, success: false, error: msg, durationMs: Date.now() - fileStart });
 		}
-		await new Promise((resolve) => setTimeout(resolve, 0));
+		await new Promise((resolve) => window.setTimeout(resolve, 0));
 	}
 
 	const outputPaths: string[] = [];
@@ -483,7 +483,7 @@ export async function exportFolderBatch(
 		}
 
 		// Yield to event loop so Obsidian UI remains smooth during large folder conversions
-		await new Promise((resolve) => setTimeout(resolve, 0));
+		await new Promise((resolve) => window.setTimeout(resolve, 0));
 	}
 
 	onProgress?.({

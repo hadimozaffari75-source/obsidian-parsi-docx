@@ -1045,12 +1045,16 @@ function buildProfessionalHeaderXml(ctx: HeaderContext, variant: 'default' | 'ev
 	const staticTitle = settings.headerText.trim();
 	const sepGlyph = isRtl ? '  ‹  ' : '  ›  ';
 
-	const h1Runs = useH1
-		? ctx.sectionTitle
-			? `<w:r>${rPrBold}<w:t xml:space="preserve">${escapeXml(ctx.sectionTitle)}</w:t></w:r>`
-			: buildWordFieldXml('STYLEREF 1', firstH1!, rPrBold)
-		: '';
-	const h2Runs = useH2 ? buildWordFieldXml('STYLEREF 2', firstH2!, rPrNormal) : '';
+	const h1Runs =
+		settings.headerShowH1 && firstH1 !== null
+			? ctx.sectionTitle
+				? `<w:r>${rPrBold}<w:t xml:space="preserve">${escapeXml(ctx.sectionTitle)}</w:t></w:r>`
+				: buildWordFieldXml('STYLEREF 1', firstH1, rPrBold)
+			: '';
+	const h2Runs =
+		settings.headerShowH2 && firstH2 !== null
+			? buildWordFieldXml('STYLEREF 2', firstH2, rPrNormal)
+			: '';
 	const staticRuns = staticTitle
 		? `<w:r>${rPrBold}<w:t xml:space="preserve">${escapeXml(staticTitle)}</w:t></w:r>`
 		: '';

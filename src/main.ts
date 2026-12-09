@@ -99,8 +99,8 @@ export default class ParsiDocxPlugin extends Plugin {
 	}
 
 	async loadSettings(): Promise<void> {
-		const loaded = await this.loadData();
-		this.settings = Object.assign({}, DEFAULT_SETTINGS, loaded || {});
+		const loaded = (await this.loadData()) as Partial<ParsiDocxSettings> | null;
+		this.settings = { ...DEFAULT_SETTINGS, ...(loaded ?? {}) };
 	}
 
 	async saveSettings(): Promise<void> {

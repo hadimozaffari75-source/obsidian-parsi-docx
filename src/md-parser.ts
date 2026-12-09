@@ -148,7 +148,7 @@ export function splitBidiRuns(text: string, baseDirection: TextDirection): BidiS
 
 function splitPlainTextBidi(text: string, baseDirection: TextDirection): BidiSegment[] {
 	const len = text.length;
-	const classes: CharClass[] = new Array(len);
+	const classes: CharClass[] = new Array<CharClass>(len);
 
 	for (let i = 0; i < len; i++) {
 		const code = text.charCodeAt(i);
@@ -160,7 +160,7 @@ function splitPlainTextBidi(text: string, baseDirection: TextDirection): BidiSeg
 		else classes[i] = 'neutral';
 	}
 
-	const resolved: TextDirection[] = new Array(len);
+	const resolved: TextDirection[] = new Array<TextDirection>(len);
 	let lastStrong: TextDirection = baseDirection;
 
 	for (let i = 0; i < len; i++) {
@@ -833,7 +833,7 @@ function parseInline(text: string, baseDir: TextDirection, ctx: ParserContext): 
 		}
 
 		// Italic: *text* or _text_ (avoid splitting snake_case in Latin identifiers)
-		if (ch === '*' || (ch === '_' && (i === 0 || /\s|[(\[«"']/.test(text[i - 1])))) {
+		if (ch === '*' || (ch === '_' && (i === 0 || /\s|[([«"']/.test(text[i - 1])))) {
 			const closeIdx = findClosingDelimiter(text, i + 1, ch);
 			if (closeIdx !== -1 && closeIdx > i + 1 && text[i + 1] !== ' ') {
 				flushBuffer();
@@ -931,18 +931,6 @@ function isListLine(line: string): { rawIndent: number; ordered: boolean; checke
 	}
 
 	return null;
-}
-
-function isBlockBoundary(lines: string[], idx: number): boolean {
-	const line = lines[idx];
-	if (line.trim() === '') return true;
-	if (/^\s*(`{3,}|~{3,})/.test(line)) return true;
-	if (/^\s*#{1,6}\s+/.test(line)) return true;
-	if (/^\s*(?:[-*_]\s*){3,}$/.test(line)) return true;
-	if (/^\s*>\s?/.test(line)) return true;
-	if (isListLine(line) !== null) return true;
-	if (idx + 1 < lines.length && line.includes('|') && isTableSeparatorLine(lines[idx + 1])) return true;
-	return false;
 }
 
 function parseBlocks(lines: string[], ctx: ParserContext): BlockNode[] {
