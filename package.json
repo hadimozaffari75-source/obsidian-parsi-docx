@@ -1,0 +1,28 @@
+{
+	"name": "parsi-docx-exporter",
+	"version": "1.4.0",
+	"description": "Zero-dependency Obsidian plugin to export Markdown notes and folders to Word (.docx) with first-class Persian/Arabic RTL, BiDi, and native Word footnotes.",
+	"main": "main.js",
+	"scripts": {
+		"dev": "node esbuild.config.mjs",
+		"build": "node esbuild.config.mjs production"
+	},
+	"keywords": [
+		"obsidian",
+		"obsidian-plugin",
+		"docx",
+		"word",
+		"export",
+		"persian",
+		"arabic",
+		"rtl",
+		"footnotes"
+	],
+	"license": "MIT",
+	"devDependencies": {
+		"esbuild": "^0.24.0",
+		"obsidian": "latest",
+		"typescript": "^5.6.0"
+	},
+	"author": "Hadi Mozaffari"
+}

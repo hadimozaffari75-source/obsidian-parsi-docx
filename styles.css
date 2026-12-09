@@ -1,0 +1,509 @@
+/* ==========================================================================
+   Parsi DOCX Exporter v1.1.0 — Theme-Aware RTL & LTR Styles
+   ========================================================================== */
+
+.parsi-docx-rtl {
+	direction: rtl;
+	text-align: right;
+}
+
+.parsi-docx-ltr {
+	direction: ltr;
+	text-align: left;
+}
+
+.parsi-docx-muted {
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+	margin: 4px 0 0 0;
+}
+
+/* Hero Header */
+.parsi-docx-hero {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 12px;
+	padding: 16px 18px;
+	border-radius: 12px;
+	background: var(--background-secondary);
+	border: 1px solid var(--background-modifier-border);
+	margin-bottom: 14px;
+}
+
+.parsi-docx-hero h2 {
+	margin: 0;
+	font-size: 1.2em;
+}
+
+.parsi-docx-hero-actions {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+
+.parsi-docx-lang-switch {
+	display: inline-flex;
+	background: var(--background-primary);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 8px;
+	padding: 2px;
+	gap: 2px;
+}
+
+.parsi-docx-lang-btn {
+	border: none !important;
+	box-shadow: none !important;
+	background: transparent !important;
+	color: var(--text-muted);
+	font-size: 0.8em;
+	font-weight: 600;
+	padding: 4px 10px !important;
+	height: auto !important;
+	border-radius: 6px !important;
+	cursor: pointer;
+}
+
+.parsi-docx-lang-btn.is-active {
+	background: var(--interactive-accent) !important;
+	color: var(--text-on-accent) !important;
+}
+
+.parsi-docx-reset-btn {
+	font-size: 0.8em !important;
+	padding: 5px 10px !important;
+	height: auto !important;
+	border-radius: 8px !important;
+	cursor: pointer;
+}
+
+/* 4-Tab Navigation Bar */
+.parsi-docx-tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	padding: 4px;
+	border-radius: 10px;
+	background: var(--background-secondary);
+	border: 1px solid var(--background-modifier-border);
+	margin-bottom: 16px;
+}
+
+.parsi-docx-tab-btn {
+	flex: 1 1 130px;
+	border: none !important;
+	box-shadow: none !important;
+	background: transparent !important;
+	color: var(--text-muted);
+	font-size: 0.86em;
+	font-weight: 600;
+	padding: 8px 12px !important;
+	height: auto !important;
+	border-radius: 7px !important;
+	cursor: pointer;
+	transition: background 120ms ease, color 120ms ease;
+}
+
+.parsi-docx-tab-btn:hover {
+	background: var(--background-modifier-hover) !important;
+	color: var(--text-normal);
+}
+
+.parsi-docx-tab-btn.is-active {
+	background: var(--interactive-accent) !important;
+	color: var(--text-on-accent) !important;
+}
+
+/* Live Visual Word Preview Card */
+.parsi-docx-preview-wrapper {
+	background: var(--background-secondary);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 12px;
+	padding: 12px 14px 14px 14px;
+	margin-bottom: 16px;
+}
+
+.parsi-docx-preview-topbar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-bottom: 10px;
+}
+
+.parsi-docx-preview-label {
+	font-size: 0.82em;
+	font-weight: 600;
+	color: var(--text-normal);
+}
+
+.parsi-docx-preview-meta {
+	font-size: 0.76em;
+	padding: 2px 9px;
+	border-radius: 999px;
+	background: var(--background-primary);
+	border: 1px solid var(--background-modifier-border);
+	color: var(--text-muted);
+	direction: ltr;
+}
+
+.parsi-docx-preview-page {
+	background: #ffffff;
+	color: #1e293b;
+	border: 1px solid #cbd5e1;
+	border-radius: 8px;
+	padding: 16px 20px;
+	box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+	transition: all 140ms ease;
+}
+
+
+.parsi-docx-preview-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	font-size: 0.78em;
+	color: #475569;
+	padding-bottom: 5px;
+	margin-bottom: 10px;
+	border-bottom: 1px solid #cbd5e1;
+}
+
+.parsi-docx-preview-header.is-modern-accent {
+	background: #f8fafc;
+	padding: 6px 10px;
+	border-radius: 5px 5px 0 0;
+	border-bottom-width: 2px;
+}
+
+.parsi-docx-preview-hdr-title {
+	font-weight: 600;
+}
+
+.parsi-docx-preview-hdr-page {
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.parsi-docx-preview-heading {
+	font-weight: 700;
+	margin-bottom: 6px;
+}
+
+.parsi-docx-preview-body {
+	color: #1e293b;
+}
+
+.parsi-docx-preview-sup {
+	font-weight: 700;
+	margin-inline-start: 2px;
+}
+
+.parsi-docx-preview-fn-area {
+	margin-top: 10px;
+	padding-top: 6px;
+}
+
+.parsi-docx-preview-fn-sep {
+	width: 36%;
+	height: 1px;
+	background: #94a3b8;
+	margin-bottom: 5px;
+}
+
+.parsi-docx-preview-fn-text {
+	color: #475569;
+	line-height: 1.45;
+}
+
+/* Section Card */
+.parsi-docx-section {
+	background: var(--background-secondary-alt, var(--background-secondary));
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 12px;
+	padding: 14px 16px 6px 16px;
+	margin-bottom: 16px;
+}
+
+.parsi-docx-section h3 {
+	margin: 0 0 4px 0;
+	font-size: 1.05em;
+	color: var(--text-normal);
+}
+
+.parsi-docx-section-desc {
+	margin: 0 0 12px 0;
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+}
+
+/* Font Quick-Pick Chips */
+.parsi-docx-font-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: -4px 0 12px 0;
+	padding-bottom: 8px;
+	border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.parsi-docx-chip {
+	font-size: 0.78em !important;
+	padding: 3px 10px !important;
+	height: auto !important;
+	border-radius: 999px !important;
+	background: var(--background-primary) !important;
+	border: 1px solid var(--background-modifier-border) !important;
+	color: var(--text-muted) !important;
+	box-shadow: none !important;
+	cursor: pointer;
+	transition: all 120ms ease;
+}
+
+.parsi-docx-chip:hover {
+	border-color: var(--interactive-accent) !important;
+	color: var(--text-normal) !important;
+}
+
+.parsi-docx-chip.is-active {
+	background: var(--interactive-accent) !important;
+	border-color: var(--interactive-accent) !important;
+	color: var(--text-on-accent) !important;
+}
+
+/* Live Slider Numeric Badge */
+.parsi-docx-slider-val {
+	display: inline-block;
+	min-width: 54px;
+	text-align: center;
+	font-size: 0.8em;
+	font-weight: 600;
+	padding: 2px 8px;
+	border-radius: 6px;
+	background: var(--background-primary);
+	border: 1px solid var(--background-modifier-border);
+	color: var(--text-normal);
+	margin-inline-end: 8px;
+	direction: ltr;
+}
+
+/* Quick Preset Cards */
+.parsi-docx-preset-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	gap: 12px;
+	margin-bottom: 10px;
+}
+
+.parsi-docx-preset-card {
+	background: var(--background-primary);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 10px;
+	padding: 12px 14px;
+	cursor: pointer;
+	transition: border-color 140ms ease, transform 140ms ease, box-shadow 140ms ease;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.parsi-docx-preset-card:hover {
+	border-color: var(--interactive-accent);
+	transform: translateY(-1px);
+	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.parsi-docx-preset-card.is-active {
+	border-color: var(--interactive-accent);
+	box-shadow: 0 0 0 1px var(--interactive-accent);
+}
+
+.parsi-docx-preset-top {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+.parsi-docx-preset-title {
+	font-weight: 600;
+	font-size: 0.94em;
+}
+
+.parsi-docx-badge {
+	font-size: 0.72em;
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: var(--background-modifier-hover);
+	color: var(--text-muted);
+	white-space: nowrap;
+}
+
+.parsi-docx-badge.is-active {
+	background: var(--interactive-accent);
+	color: var(--text-on-accent);
+}
+
+.parsi-docx-preset-sub {
+	font-size: 0.82em;
+	color: var(--text-muted);
+	line-height: 1.45;
+}
+
+.parsi-docx-preset-sample {
+	font-size: 0.85em;
+	padding: 6px 8px;
+	border-radius: 6px;
+	background: var(--background-secondary);
+	color: var(--text-normal);
+}
+
+.parsi-docx-preset-meta {
+	font-size: 0.76em;
+	color: var(--text-faint);
+	margin-top: auto;
+}
+
+/* RTL Setting Alignment Fixes */
+.parsi-docx-rtl .setting-item-info {
+	padding-inline-end: 14px;
+	padding-inline-start: 0;
+}
+
+/* Batch Export Modal */
+.parsi-docx-modal-header h2 {
+	margin: 0 0 4px 0;
+}
+
+.parsi-docx-count-badge {
+	display: inline-block;
+	margin: 4px 0 12px 0;
+	padding: 6px 12px;
+	border-radius: 8px;
+	font-size: 0.88em;
+	font-weight: 500;
+	background: color-mix(in srgb, var(--interactive-accent) 14%, transparent);
+	color: var(--text-normal);
+	border: 1px solid color-mix(in srgb, var(--interactive-accent) 35%, transparent);
+}
+
+.parsi-docx-count-badge.is-empty {
+	background: color-mix(in srgb, var(--color-red) 12%, transparent);
+	border-color: color-mix(in srgb, var(--color-red) 35%, transparent);
+	color: var(--color-red);
+}
+
+.parsi-docx-modal-actions {
+	display: flex;
+	gap: 10px;
+	justify-content: flex-end;
+	margin-top: 16px;
+}
+
+.parsi-docx-progress-box {
+	padding: 16px;
+	border-radius: 10px;
+	background: var(--background-secondary);
+	border: 1px solid var(--background-modifier-border);
+	margin-top: 12px;
+}
+
+.parsi-docx-progress-status {
+	font-weight: 600;
+	margin-bottom: 10px;
+}
+
+.parsi-docx-progress-track {
+	width: 100%;
+	height: 10px;
+	border-radius: 999px;
+	background: var(--background-modifier-border);
+	overflow: hidden;
+}
+
+.parsi-docx-progress-fill {
+	height: 100%;
+	width: 0%;
+	border-radius: 999px;
+	background: var(--interactive-accent);
+	transition: width 160ms ease;
+}
+
+.parsi-docx-progress-file {
+	margin-top: 8px;
+	font-size: 0.82em;
+	color: var(--text-muted);
+	word-break: break-all;
+}
+
+.parsi-docx-summary-box {
+	margin-top: 12px;
+	padding: 16px;
+	border-radius: 10px;
+	background: var(--background-secondary);
+	border: 1px solid var(--background-modifier-border);
+}
+
+.parsi-docx-summary-box h3.is-success {
+	color: var(--color-green);
+	margin-top: 0;
+}
+
+.parsi-docx-summary-box h3.is-warning {
+	color: var(--color-orange);
+	margin-top: 0;
+}
+
+.parsi-docx-stats-grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 10px;
+	margin: 12px 0;
+}
+
+.parsi-docx-stat-card {
+	background: var(--background-primary);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 8px;
+	padding: 10px;
+	text-align: center;
+}
+
+.parsi-docx-stat-value {
+	font-size: 1.35em;
+	font-weight: 700;
+}
+
+.parsi-docx-stat-card.is-success .parsi-docx-stat-value {
+	color: var(--color-green);
+}
+
+.parsi-docx-stat-card.is-error .parsi-docx-stat-value {
+	color: var(--color-red);
+}
+
+.parsi-docx-stat-label {
+	font-size: 0.8em;
+	color: var(--text-muted);
+	margin-top: 2px;
+}
+
+.parsi-docx-errors {
+	margin-top: 10px;
+	font-size: 0.85em;
+}
+
+.parsi-docx-errors ul {
+	max-height: 160px;
+	overflow-y: auto;
+	margin: 8px 0 0 0;
+	padding-inline-start: 18px;
+}
+
+.parsi-docx-hidden {
+	display: none !important;
+}
