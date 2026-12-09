@@ -1,7 +1,7 @@
 {
 	"id": "parsi-docx-exporter",
 	"name": "Parsi DOCX Exporter",
-	"version": "1.4.0",
+	"version": "1.4.1",
 	"minAppVersion": "1.4.0",
 	"description": "Export Markdown notes and folders to Microsoft Word (.docx) without Pandoc — with first-class Persian/Arabic RTL & BiDi support, separate Persian/Latin fonts, native RTL Word footnotes, and batch folder export.",
 	"author": "Hadi Mozaffari",
